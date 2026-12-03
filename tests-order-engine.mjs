@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {handleOrder} from './order-engine.mjs';
+const req=(body,method='POST')=>new Request('http://lab.test/api/orders',{method,headers:{'content-type':'application/json'},...(method==='POST'?{body:JSON.stringify(body)}:{})});
+const opts={sleep:async()=>{},requestId:()=> 'abcdef12-1234-4567-8899-abcdef123456'};
+const base={sku:'LAMP-01',quantity:1};
+test('correct response preserves price and echoes a request ID',async()=>{const r=await handleOrder(req(base),opts);const b=await r.json();assert.equal(r.status,201);assert.equal(b.total,4900);assert.equal(b.items[0].unitPrice,4900);assert.equal(r.headers.get('x-lab-request-id'),b.requestId)});
+test('slow mode changes timing, not business behaviour',async()=>{let delay;const r=await handleOrder(req({...base,scenario:'slow'}),{...opts,sleep:async(ms)=>{delay=ms}});assert.equal(delay,1800);assert.equal((await r.json()).total,4900)});
+test('application defect is a real inconsistent price response',async()=>{const r=await handleOrder(req({...base,scenario:'wrong-total'}),opts);const b=await r.json();assert.equal(r.status,201);assert.equal(b.total,3900);assert.equal(b.items[0].unitPrice,4900)});
+test('service failure returns HTTP 503 and no confirmation',async()=>{const r=await handleOrder(req({...base,scenario:'server-error'}),opts);const b=await r.json();assert.equal(r.status,503);assert.equal(b.orderId,undefined)});
+test('invalid input is rejected before any delay',async()=>{let slept=false;const o={...opts,sleep:async()=>{slept=true}};for(const body of [null,[],{}, {...base,scenario:'evil'},{...base,quantity:999}]){const r=await handleOrder(req(body),o);assert.ok([400,422].includes(r.status))}assert.equal(slept,false)});
+test('invalid JSON and oversized payloads are bounded',async()=>{let r=await handleOrder(new Request('http://lab.test/api/orders',{method:'POST',body:'bad'}),opts);assert.equal(r.status,400);r=await handleOrder(new Request('http://lab.test/api/orders',{method:'POST',body:'x'.repeat(4097)}),opts);assert.equal(r.status,413)});

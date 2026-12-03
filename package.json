@@ -1,0 +1,12 @@
+{
+  "name": "naveen-playwright-project-lab-github-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --test tests-order-engine.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
