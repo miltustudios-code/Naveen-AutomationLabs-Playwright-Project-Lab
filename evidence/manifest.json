@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-01T10:34:06.959Z",
+  "environment": "Linux \u00b7 Chromium 158.0.8127.0 (headless)",
+  "playwright": "1.62.1",
+  "reportingLabs": "0.6.24",
+  "sourceHash": "a0629006f107bbbe673ca3a9f635b0651ed62e557bb97b502cead249d28bf3ea",
+  "traceUrl": "./tools/trace/index.html?trace=../../evidence/traces/reference-slow.zip",
+  "negativeControls": [
+    {
+      "spec": "no-assertion",
+      "passed": 2,
+      "rejectedAsComplete": true
+    },
+    {
+      "spec": "always-fail",
+      "passed": 0,
+      "rejectedAsComplete": true
+    },
+    {
+      "spec": "skipped",
+      "passed": 0,
+      "rejectedAsComplete": true
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "normal",
+      "name": "Normal order",
+      "starter": "Correct behaviour accepted.",
+      "reference": "Correct behaviour accepted."
+    },
+    {
+      "scenario": "slow",
+      "name": "Delayed order",
+      "starter": "Correct behaviour was rejected.",
+      "reference": "Correct behaviour accepted."
+    },
+    {
+      "scenario": "wrong-total",
+      "name": "Incorrect total",
+      "starter": "Intended assertion detected the defective outcome.",
+      "reference": "Intended assertion detected the defective outcome."
+    },
+    {
+      "scenario": "server-error",
+      "name": "Unavailable service",
+      "starter": "Intended assertion detected the defective outcome.",
+      "reference": "Intended assertion detected the defective outcome."
+    }
+  ]
+}

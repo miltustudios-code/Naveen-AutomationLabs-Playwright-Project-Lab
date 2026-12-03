@@ -1,0 +1,17 @@
+[
+  {
+    "spec": "no-assertion",
+    "passed": 2,
+    "rejectedAsComplete": true
+  },
+  {
+    "spec": "always-fail",
+    "passed": 0,
+    "rejectedAsComplete": true
+  },
+  {
+    "spec": "skipped",
+    "passed": 0,
+    "rejectedAsComplete": true
+  }
+]

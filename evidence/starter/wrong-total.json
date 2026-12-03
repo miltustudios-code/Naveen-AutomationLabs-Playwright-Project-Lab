@@ -1,0 +1,199 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/node_modules/@playwright/test/cli.js",
+      "test",
+      "tests/checkout.spec.ts"
+    ],
+    "configFile": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/playwright.config.ts",
+    "rootDir": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total/playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total.json"
+        }
+      ],
+      [
+        "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/node_modules/reporting-labs/dist/index.js",
+        {
+          "title": "Checkout investigation · local practice",
+          "outputFolder": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total/reporting-labs",
+          "outputFile": "index.html",
+          "pdf": false,
+          "warnMissingMeta": false,
+          "history": {
+            "enabled": false
+          },
+          "widgets": {
+            "flaky": false,
+            "environment": false,
+            "changes": false
+          },
+          "metadata": {
+            "env": "local synthetic lab",
+            "scenario": "wrong-total"
+          }
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.mjs",
+      "url": "http://127.0.0.1:4179",
+      "reuseExistingServer": false,
+      "timeout": 10000
+    }
+  },
+  "suites": [
+    {
+      "title": "checkout.spec.ts",
+      "file": "checkout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a purchase confirms the correct total",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2038,
+                  "error": {
+                    "message": "Error: The confirmed total should be $49.00\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"$\u001b[7m4\u001b[27m9.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m3\u001b[27m9.00\"\u001b[39m",
+                    "stack": "Error: The confirmed total should be $49.00\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"$\u001b[7m4\u001b[27m9.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m3\u001b[27m9.00\"\u001b[39m\n    at /workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests/checkout.spec.ts:13:75",
+                    "location": {
+                      "file": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests/checkout.spec.ts",
+                      "column": 75,
+                      "line": 13
+                    },
+                    "snippet": "  11 |  await page.waitForTimeout(1000);\n  12 |  expect(await confirmation.isVisible(),'The confirmation should be visible').toBe(true);\n> 13 |  expect(await total.textContent(),'The confirmed total should be $49.00').toBe('$49.00');\n     |                                                                           ^\n  14 | });\n  15 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests/checkout.spec.ts",
+                        "column": 75,
+                        "line": 13
+                      },
+                      "message": "Error: The confirmed total should be $49.00\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"$\u001b[7m4\u001b[27m9.00\"\u001b[39m\nReceived: \u001b[31m\"$\u001b[7m3\u001b[27m9.00\"\u001b[39m\n\n  11 |  await page.waitForTimeout(1000);\n  12 |  expect(await confirmation.isVisible(),'The confirmation should be visible').toBe(true);\n> 13 |  expect(await total.textContent(),'The confirmed total should be $49.00').toBe('$49.00');\n     |                                                                           ^\n  14 | });\n  15 |\n    at /workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests/checkout.spec.ts:13:75"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T10:34:25.947Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total/test-results/checkout-a-purchase-confirms-the-correct-total/test-failed-1.png"
+                    },
+                    {
+                      "name": "Order API evidence",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJzdGF0dXMiOiAyMDEsCiAgICAicmVxdWVzdElkIjogIjEzN2FlYzU5LWMwY2MtNDUzNy04ZGM0LTQ3YTBhMGY5NjdlNyIsCiAgICAiYm9keSI6IHsKICAgICAgIm9yZGVySWQiOiAiTEFCLTEzN0FFQzU5IiwKICAgICAgInN0YXR1cyI6ICJjb25maXJtZWQiLAogICAgICAiY3VycmVuY3kiOiAiVVNEIiwKICAgICAgIml0ZW1zIjogWwogICAgICAgIHsKICAgICAgICAgICJza3UiOiAiTEFNUC0wMSIsCiAgICAgICAgICAicXVhbnRpdHkiOiAxLAogICAgICAgICAgInVuaXRQcmljZSI6IDQ5MDAKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJ0b3RhbCI6IDM5MDAsCiAgICAgICJyZXF1ZXN0SWQiOiAiMTM3YWVjNTktYzBjYy00NTM3LThkYzQtNDdhMGEwZjk2N2U3IgogICAgfQogIH0KXQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total/test-results/checkout-a-purchase-confirms-the-correct-total/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/results/wrong-total/test-results/checkout-a-purchase-confirms-the-correct-total/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/sites/naveen-playwright-lab/.sites-checkout/starter/tests/checkout.spec.ts",
+                    "column": 75,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "25ab1bfc84c57e3e3a45-5efa62b5f2e4237564cd",
+          "file": "checkout.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T10:34:23.917Z",
+    "duration": 4836.898999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

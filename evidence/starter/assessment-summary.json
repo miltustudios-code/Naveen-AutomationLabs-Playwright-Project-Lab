@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "createdAt": "2026-12-01T10:34:36.286Z",
+  "mode": "Local practice — not independently verified",
+  "spec": "tests/checkout.spec.ts",
+  "outcomes": [
+    {
+      "scenario": "normal",
+      "ok": true,
+      "detail": "Correct behaviour accepted."
+    },
+    {
+      "scenario": "slow",
+      "ok": false,
+      "detail": "Correct behaviour was rejected."
+    },
+    {
+      "scenario": "wrong-total",
+      "ok": true,
+      "detail": "Intended assertion detected the defective outcome."
+    },
+    {
+      "scenario": "server-error",
+      "ok": true,
+      "detail": "Intended assertion detected the defective outcome."
+    }
+  ],
+  "passed": 3,
+  "total": 4
+}
